@@ -1,4 +1,5 @@
 <script>
+  import { _ } from 'svelte-i18n';
   let name = '';
   let phone = '';
   let service = '';
@@ -12,7 +13,7 @@
   async function handleSubmit(event) {
     event.preventDefault();
     if (!name || !phone) {
-      alert("Vui lòng nhập tên và số điện thoại.");
+      alert($_('booking.error_conn')); // Placeholder for validation alert
       return;
     }
 
@@ -29,65 +30,66 @@
       const data = await res.json();
       if (data.success) {
         status = 'success';
-        message = 'Đặt lịch thành công! Chúng tôi sẽ liên hệ sớm nhất.';
+        message = $_('booking.success');
         name = ''; phone = ''; service = ''; date = ''; time = ''; notes = '';
       } else {
         status = 'error';
-        message = data.error || 'Có lỗi xảy ra.';
+        message = data.error || $_('booking.error');
       }
     } catch (e) {
       status = 'error';
-      message = 'Không thể kết nối đến máy chủ.';
+      message = $_('booking.error_conn');
     }
   }
 </script>
 
 <div class="booking-form-card glass-card">
-  <h3 class="form-title">Đặt Lịch Hẹn</h3>
+  <h3 class="form-title">{$_('booking.title')}</h3>
   
   {#if status === 'success'}
     <div class="alert success">
       ✅ {message}
     </div>
-    <button on:click={() => status = 'idle'} class="btn-secondary mt-2">Đặt thêm lịch mới</button>
+    <button on:click={() => status = 'idle'} class="btn-secondary mt-2">{$_('navbar.book_now')}</button>
   {/if}
 
   {#if status !== 'success'}
     <form on:submit={handleSubmit} class="booking-form">
       <div class="input-group">
-        <label for="name">Họ và Tên *</label>
-        <input type="text" id="name" bind:value={name} placeholder="Nhập tên của bạn" required />
+        <label for="name">{$_('booking.name')}</label>
+        <input type="text" id="name" bind:value={name} placeholder={$_('booking.placeholders.name')} required />
       </div>
 
       <div class="input-group">
-        <label for="phone">Số điện thoại *</label>
-        <input type="tel" id="phone" bind:value={phone} placeholder="Nhập số điện thoại" required />
+        <label for="phone">{$_('booking.phone')}</label>
+        <input type="tel" id="phone" bind:value={phone} placeholder={$_('booking.placeholders.phone')} required />
       </div>
 
       <div class="row">
         <div class="input-group">
-          <label for="date">Ngày</label>
+          <label for="date">{$_('booking.date')}</label>
           <input type="date" id="date" bind:value={date} />
         </div>
         <div class="input-group">
-          <label for="time">Giờ</label>
+          <label for="time">{$_('booking.time')}</label>
           <input type="time" id="time" bind:value={time} />
         </div>
       </div>
 
       <div class="input-group">
-        <label for="service">Dịch vụ quan tâm</label>
+        <label for="service">{$_('booking.service')}</label>
         <select id="service" bind:value={service}>
-          <option value="">Chọn dịch vụ</option>
-          <option value="Giãn cơ phục hồi">Giãn cơ phục hồi</option>
-          <option value="Trị liệu cổ vai gáy">Trị liệu cổ vai gáy</option>
-          <option value="Combo Vận Động Viên">Combo Vận Động Viên</option>
+          <option value="">{$_('booking.placeholders.service')}</option>
+          <option value="Neck">{$_('services.items.neck.name')}</option>
+          <option value="Upper">{$_('services.items.upper.name')}</option>
+          <option value="Lower">{$_('services.items.lower.name')}</option>
+          <option value="Full">{$_('services.items.fullbody.name')}</option>
         </select>
       </div>
 
       <div class="input-group">
-        <label for="notes">Ghi chú thêm</label>
-        <textarea id="notes" bind:value={notes} placeholder="Bạn đang bị đau hay mỏi ở đâu?" rows="3"></textarea>
+        <label for="notes">{$_('booking.notes')}</label>
+        <textarea id="notes" bind:value={notes} placeholder={$_('booking.placeholders.notes')} rows="3"></textarea>
       </div>
 
       {#if status === 'error'}
@@ -96,9 +98,9 @@
 
       <button type="submit" class="btn-primary form-submit" disabled={status === 'loading'}>
         {#if status === 'loading'}
-          Đang gửi...
+          {$_('booking.loading')}
         {:else}
-          Xác nhận đặt lịch
+          {$_('booking.submit')}
         {/if}
       </button>
     </form>
@@ -134,6 +136,12 @@
   .row {
     display: flex;
     gap: 1rem;
+  }
+  @media (max-width: 480px) {
+    .row {
+      flex-direction: column;
+      gap: 1.25rem;
+    }
   }
   .row .input-group {
     flex: 1;

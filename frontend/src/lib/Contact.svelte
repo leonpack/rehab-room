@@ -1,44 +1,59 @@
 <script>
+  import { _ } from 'svelte-i18n';
   import BookingForm from './BookingForm.svelte';
-  const PHONE = '0901 234 567';
-  const PHONE_LINK = 'tel:+84901234567';
-  const ZALO_LINK = 'https://zalo.me/0901234567';
-  const ADDRESS = '123 Đường Nguyễn Văn Linh, Quận 7, TP. Hồ Chí Minh';
-  const MAPS_LINK = 'https://maps.google.com/?q=Rehab+Room+HCM';
-  const HOURS = 'Thứ 2 – Thứ 7: 8:00 – 20:00 | Chủ nhật: 9:00 – 17:00';
+  
+  const PHONE_KHANG = '0888 843 163';
+  const PHONE_QUYNH = '0835 270 713';
+  const PHONE_LINK_KHANG = 'tel:+84888843163';
+  const PHONE_LINK_QUYNH = 'tel:+84835270713';
+  const ZALO_LINK = 'https://zalo.me/0888843163';
+  const ADDRESS = 'C58 đường số 4 phường Cao Lãnh, tỉnh Đồng Tháp';
+  const MAPS_LINK = 'https://maps.google.com/?q=Rehab+Room+Cao+Lanh';
+  
+  const HOURS_VI = 'T2–T6: 17:00 – 20:00 | T7: 14:00 – 20:00 | CN & Lễ: Nghỉ';
+  const HOURS_EN = 'Mon–Fri: 17:00 – 20:00 | Sat: 14:00 – 20:00 | Sun & Holidays: Closed';
+  $: HOURS = $_('lang.vi') === 'Tiếng Việt' ? HOURS_VI : HOURS_EN;
 
-  const contactItems = [
+  $: contactItems = [
     {
       icon: '📞',
-      label: 'Hotline',
-      value: PHONE,
-      href: PHONE_LINK,
-      id: 'contact-phone',
-      cta: 'Gọi ngay',
+      label: $_('contact.items.khang'),
+      value: PHONE_KHANG,
+      href: PHONE_LINK_KHANG,
+      id: 'contact-phone-khang',
+      cta: $_('contact.btns.call'),
+    },
+    {
+      icon: '📞',
+      label: $_('contact.items.quynh'),
+      value: PHONE_QUYNH,
+      href: PHONE_LINK_QUYNH,
+      id: 'contact-phone-quynh',
+      cta: $_('contact.btns.call'),
     },
     {
       icon: '💬',
-      label: 'Zalo',
-      value: 'Nhắn Zalo để đặt lịch nhanh nhất',
+      label: $_('contact.items.zalo'),
+      value: $_('contact.items.zalo_desc'),
       href: ZALO_LINK,
       id: 'contact-zalo',
-      cta: 'Mở Zalo',
+      cta: $_('contact.btns.zalo'),
     },
     {
       icon: '📍',
-      label: 'Địa chỉ',
+      label: $_('contact.items.address'),
       value: ADDRESS,
       href: MAPS_LINK,
       id: 'contact-address',
-      cta: 'Xem bản đồ',
+      cta: $_('contact.btns.map'),
     },
     {
       icon: '🕐',
-      label: 'Giờ làm việc',
+      label: $_('contact.items.hours'),
       value: HOURS,
-      href: null,
+      href: '#',
       id: 'contact-hours',
-      cta: null,
+      cta: $_('contact.btns.details'),
     },
   ];
 </script>
@@ -46,11 +61,11 @@
 <section class="contact section" id="contact">
   <div class="container">
     <div class="section-header">
-      <p class="section-label">Liên hệ</p>
+      <p class="section-label">{$_('contact.label')}</p>
       <h2 class="section-title">
-        Đặt lịch dễ dàng,<br/><span class="gradient-text">không cần phức tạp</span>
+        {$_('contact.title_1')}<br/><span class="gradient-text">{$_('contact.title_accent')}</span>
       </h2>
-      <p class="section-sub">Nhắn Zalo hoặc gọi điện. Mình xác nhận lịch trong vài phút.</p>
+      <p class="section-sub">{$_('contact.sub')}</p>
     </div>
 
     <div class="contact-layout">
@@ -86,10 +101,10 @@
       <div class="map-header">
         <div class="map-title">
           <span class="map-pin">📍</span>
-          <span>Tìm đường tới Rehab Room</span>
+          <span>{$_('contact.map_title')}</span>
         </div>
         <a href={MAPS_LINK} target="_blank" rel="noopener" class="map-open-btn" id="open-maps-btn">
-          Mở Google Maps ↗
+          {$_('contact.map_btn')}
         </a>
       </div>
       <div class="map-placeholder">
@@ -112,19 +127,21 @@
   .contact {
     background: var(--bg-section);
     position: relative;
+    overflow-x: clip;
   }
   .contact::before {
     content: '';
     position: absolute;
     top: 0; left: 0; right: 0;
     height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(20,184,166,0.25), transparent);
+    background: linear-gradient(90deg, transparent, rgba(245, 213, 103, 0.25), transparent);
   }
 
   .section-header {
     text-align: center;
-    max-width: 540px;
+    max-width: 600px;
     margin: 0 auto 3.5rem;
+    padding: 0 1rem;
   }
   .section-sub {
     color: var(--text-muted);
@@ -156,9 +173,9 @@
     transition: all 0.25s ease;
   }
   .contact-card:hover {
-    border-color: rgba(20,184,166,0.25);
+    border-color: rgba(245, 213, 103, 0.25);
     transform: translateX(4px);
-    background: rgba(20,184,166,0.04);
+    background: rgba(245, 213, 103, 0.04);
   }
 
   .contact-icon {
@@ -166,7 +183,7 @@
     flex-shrink: 0;
     width: 48px;
     height: 48px;
-    background: rgba(20,184,166,0.1);
+    background: rgba(245, 213, 103, 0.1);
     border-radius: 12px;
     display: flex;
     align-items: center;
@@ -178,7 +195,7 @@
     font-size: 0.75rem;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    color: var(--teal-400);
+    color: var(--gold-600);
     font-weight: 700;
     margin-bottom: 0.2rem;
   }
@@ -187,11 +204,14 @@
     color: var(--text-main);
     line-height: 1.4;
     font-weight: 500;
+    word-break: break-all; /* Ensure long addresses don't push the card width */
+    overflow-wrap: anywhere;
   }
 
   .detail-cta {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.35rem;
     font-size: 0.82rem;
     font-weight: 700;
@@ -199,14 +219,14 @@
     text-decoration: none;
     flex-shrink: 0;
     padding: 0.4rem 0.8rem;
-    background: rgba(20,184,166,0.1);
+    background: rgba(245, 213, 103, 0.1);
     border-radius: 8px;
-    border: 1px solid rgba(20,184,166,0.2);
+    border: 1px solid rgba(245, 213, 103, 0.2);
     transition: all 0.2s;
     white-space: nowrap;
   }
   .detail-cta:hover {
-    background: rgba(20,184,166,0.2);
+    background: rgba(245, 213, 103, 0.2);
     color: var(--text-main);
   }
 
@@ -241,15 +261,15 @@
   .map-open-btn {
     font-size: 0.8rem;
     font-weight: 700;
-    color: var(--teal-400);
+    color: var(--gold-600);
     text-decoration: none;
     padding: 0.35rem 0.75rem;
-    background: rgba(20,184,166,0.1);
+    background: rgba(245, 213, 103, 0.1);
     border-radius: 8px;
-    border: 1px solid rgba(20,184,166,0.2);
+    border: 1px solid rgba(245, 213, 103, 0.2);
     transition: all 0.2s;
   }
-  .map-open-btn:hover { background: rgba(20,184,166,0.2); color: var(--text-main); }
+  .map-open-btn:hover { background: rgba(245, 213, 103, 0.2); color: var(--text-main); }
 
   .map-placeholder {
     position: relative;
@@ -269,7 +289,30 @@
   }
 
   @media (max-width: 900px) {
-    .contact-layout { grid-template-columns: 1fr; }
-    .map-wrapper { min-height: 300px; }
+    .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
+    .map-wrapper { min-height: 350px; }
+  }
+
+  @media (max-width: 600px) {
+    .contact-card {
+      align-items: center;
+      padding: 1.5rem;
+      gap: 1.25rem;
+      text-align: center;
+      flex-direction: column;
+    }
+    .detail-cta {
+      width: 100%;
+      margin-top: 0.5rem;
+      padding: 0.75rem;
+    }
+    .contact-icon {
+      width: 56px;
+      height: 56px;
+      font-size: 1.8rem;
+    }
+    .detail-value {
+      font-size: 1rem;
+    }
   }
 </style>

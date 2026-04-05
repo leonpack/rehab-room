@@ -1,8 +1,10 @@
 <script>
-  const combos = [
+  import { _ } from 'svelte-i18n';
+
+  $: combos = [
     {
       id: 'dong',
-      tier: 'Đồng',
+      tier: $_('combos.tiers.dong'),
       emoji: '🥉',
       color: '#cd7f32',
       gradFrom: '#6b3e20',
@@ -11,11 +13,11 @@
       saving: '10%',
       price: '1.600.000đ',
       original: '1.750.000đ',
-      perks: ['5 buổi giãn cơ tùy chọn', 'Ưu tiên đặt lịch', 'Tư vấn kỹ thuật tập'],
+      perks: $_('combos.perks.dong', { default: [] }),
     },
     {
       id: 'bac',
-      tier: 'Bạc',
+      tier: $_('combos.tiers.bac'),
       emoji: '🥈',
       color: '#c0c0c0',
       gradFrom: '#4a4a5a',
@@ -24,11 +26,11 @@
       saving: '15%',
       price: '2.975.000đ',
       original: '3.500.000đ',
-      perks: ['10 buổi giãn cơ tùy chọn', 'Ưu tiên đặt lịch', 'Tư vấn kỹ thuật tập', 'Nhắc lịch tự động qua Zalo'],
+      perks: $_('combos.perks.bac', { default: [] }),
     },
     {
       id: 'vang',
-      tier: 'Vàng',
+      tier: $_('combos.tiers.vang'),
       emoji: '🥇',
       color: '#ffd700',
       gradFrom: '#7a5c00',
@@ -37,12 +39,12 @@
       saving: '20%',
       price: '5.600.000đ',
       original: '7.000.000đ',
-      perks: ['20 buổi giãn cơ tùy chọn', 'Ưu tiên #1 đặt lịch', 'Tư vấn kỹ thuật tập', 'Nhắc lịch tự động', 'Bài tập hỗ trợ tại nhà'],
+      perks: $_('combos.perks.vang', { default: [] }),
       popular: true,
     },
     {
       id: 'kimcuong',
-      tier: 'Kim Cương',
+      tier: $_('combos.tiers.kimcuong'),
       emoji: '💎',
       color: '#a8d8f0',
       gradFrom: '#0d3d5a',
@@ -51,7 +53,7 @@
       saving: '25%',
       price: '7.875.000đ',
       original: '10.500.000đ',
-      perks: ['30 buổi giãn cơ tùy chọn', 'Đặt lịch VIP không giới hạn', 'Tư vấn & theo dõi tiến trình', 'Nhắc lịch tự động', 'Bài tập tại nhà', 'Gọi tư vấn trực tiếp bất cứ lúc nào'],
+      perks: $_('combos.perks.kimcuong', { default: [] }),
     },
   ];
 </script>
@@ -59,12 +61,12 @@
 <section class="combos section" id="combos">
   <div class="container">
     <div class="section-header">
-      <p class="section-label">Combo ưu đãi</p>
+      <p class="section-label">{$_('combos.label')}</p>
       <h2 class="section-title">
-        Làm nhiều – <span class="gradient-text">tiết kiệm hơn</span>
+        {$_('combos.title_1')} <span class="gradient-text">{$_('combos.title_accent')}</span>
       </h2>
       <p class="section-sub">
-        Phù hợp khách cần phục hồi dài hạn. Càng mua nhiều, càng tiết kiệm nhiều.
+        {$_('combos.sub')}
       </p>
     </div>
 
@@ -72,18 +74,18 @@
       {#each combos as combo}
         <div class="combo-card" class:popular={combo.popular} id="combo-{combo.id}">
           {#if combo.popular}
-            <div class="popular-ribbon">Được chọn nhiều nhất</div>
+            <div class="popular-ribbon">{$_('combos.popular')}</div>
           {/if}
           <div class="combo-header" style="background: linear-gradient(135deg, {combo.gradFrom}, {combo.gradTo})">
             <div class="combo-emoji">{combo.emoji}</div>
             <div class="combo-tier" style="color: {combo.color}">{combo.tier}</div>
-            <div class="combo-sessions">{combo.sessions} buổi</div>
+            <div class="combo-sessions">{combo.sessions} {$_('combos.sessions')}</div>
           </div>
           <div class="combo-body">
             <div class="combo-pricing">
               <div class="combo-price">{combo.price}</div>
               <div class="combo-original">{combo.original}</div>
-              <div class="combo-tag">Tiết kiệm {combo.saving}</div>
+              <div class="combo-tag">{$_('combos.save')} {combo.saving}</div>
             </div>
             <ul class="combo-perks">
               {#each combo.perks as perk}
@@ -96,7 +98,7 @@
               {/each}
             </ul>
             <a href="#contact" class="combo-btn" id="combo-btn-{combo.id}" class:popular-btn={combo.popular}>
-              Mua combo này
+              {$_('combos.book')}
             </a>
           </div>
         </div>
@@ -115,7 +117,7 @@
     position: absolute;
     top: 0; left: 0; right: 0;
     height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(20,184,166,0.25), transparent);
+    background: linear-gradient(90deg, transparent, rgba(245, 213, 103, 0.25), transparent);
   }
 
   .section-header {
@@ -147,12 +149,12 @@
   }
   .combo-card:hover {
     transform: translateY(-8px);
-    border-color: rgba(20,184,166,0.2);
+    border-color: rgba(245, 213, 103, 0.2);
     box-shadow: 0 20px 60px rgba(0,0,0,0.5);
   }
   .combo-card.popular {
-    border-color: rgba(20,184,166,0.4);
-    box-shadow: 0 0 40px rgba(20,184,166,0.15);
+    border-color: rgba(245, 213, 103, 0.4);
+    box-shadow: 0 0 40px rgba(245, 213, 103, 0.15);
     transform: scale(1.02);
   }
   .combo-card.popular:hover {
@@ -162,8 +164,8 @@
   .popular-ribbon {
     position: absolute;
     top: 0.75rem; right: -2rem;
-    background: linear-gradient(135deg, var(--teal-500), var(--cyan-500));
-    color: #fff;
+    background: var(--grad-main);
+    color: var(--dark-950);
     font-size: 0.72rem;
     font-weight: 700;
     padding: 0.3rem 2.5rem;
@@ -195,7 +197,7 @@
   .combo-price {
     font-size: 1.8rem;
     font-weight: 900;
-    background: linear-gradient(135deg, var(--teal-400), var(--cyan-400));
+    background: linear-gradient(135deg, var(--gold-600), var(--amber-600));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -211,9 +213,9 @@
     display: inline-block;
     font-size: 0.75rem;
     font-weight: 700;
-    color: var(--teal-400);
-    background: rgba(20,184,166,0.12);
-    border: 1px solid rgba(20,184,166,0.25);
+    color: var(--gold-700);
+    background: rgba(245, 213, 103, 0.12);
+    border: 1px solid rgba(245, 213, 103, 0.25);
     padding: 0.25rem 0.75rem;
     border-radius: 999px;
     margin-top: 0.5rem;
@@ -235,7 +237,7 @@
     line-height: 1.4;
   }
   .combo-perks li svg {
-    color: var(--teal-400);
+    color: var(--gold-600);
     flex-shrink: 0;
     margin-top: 1px;
   }
@@ -254,19 +256,20 @@
     transition: all 0.2s;
   }
   .combo-btn:hover {
-    background: rgba(20,184,166,0.15);
-    border-color: rgba(20,184,166,0.35);
+    background: rgba(245, 213, 103, 0.15);
+    border-color: rgba(245, 213, 103, 0.35);
     color: var(--text-main);
   }
   .combo-btn.popular-btn {
-    background: linear-gradient(135deg, var(--teal-500), var(--cyan-500));
+    background: var(--grad-main);
     border-color: transparent;
-    box-shadow: 0 8px 25px rgba(20,184,166,0.35);
+    color: var(--dark-950);
+    box-shadow: 0 8px 25px rgba(245, 213, 103, 0.35);
   }
   .combo-btn.popular-btn:hover {
-    filter: brightness(1.1);
-    box-shadow: 0 12px 35px rgba(20,184,166,0.45);
-    color: #fff;
+    filter: brightness(1.05);
+    box-shadow: 0 12px 35px rgba(245, 213, 103, 0.45);
+    color: var(--dark-950);
   }
 
   @media (max-width: 900px) {

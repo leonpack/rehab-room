@@ -1,14 +1,16 @@
 <script>
-  const PHONE_LINK = 'tel:+84901234567';
-  const ZALO_LINK = 'https://zalo.me/0901234567';
+  import { _, locale } from "svelte-i18n";
+  import logo from "../assets/logo.png";
+  const PHONE_LINK = "tel:+84888843163";
+  const ZALO_LINK = "https://zalo.me/0888843163";
 
-  const footerLinks = [
-    { label: 'Về chúng tôi', href: '#about' },
-    { label: 'Dịch vụ', href: '#services' },
-    { label: 'Combo ưu đãi', href: '#combos' },
-    { label: 'Phản hồi', href: '#testimonials' },
-    { label: 'Hình ảnh', href: '#gallery' },
-    { label: 'Liên hệ', href: '#contact' },
+  $: footerLinks = [
+    { label: $_("navbar.about"), href: "#about" },
+    { label: $_("navbar.services"), href: "#services" },
+    { label: $_("navbar.combos"), href: "#combos" },
+    { label: $_("navbar.testimonials"), href: "#testimonials" },
+    { label: $_("gallery.label"), href: "#gallery" },
+    { label: $_("navbar.contact"), href: "#contact" },
   ];
 </script>
 
@@ -16,18 +18,31 @@
   <div class="container footer-inner">
     <div class="footer-brand">
       <a href="#hero" class="footer-logo">
-        <span class="logo-icon">⚡</span>
-        <span class="logo-text">Rehab <span class="logo-accent">Room</span></span>
+        <img src={logo} alt="Rehab Room Logo" class="footer-brand-logo" />
       </a>
-      <p class="footer-tagline">Giãn cơ – phục hồi – giảm đau<br/>cổ vai gáy, lưng, cơ sau tập.</p>
+      <p class="footer-tagline">
+        {@html $_("footer.tagline").replace("\n", "<br/>")}
+      </p>
       <div class="footer-socials">
-        <a href={PHONE_LINK} class="social-btn" id="footer-phone" aria-label="Gọi điện">📞</a>
-        <a href={ZALO_LINK} target="_blank" rel="noopener" class="social-btn" id="footer-zalo" aria-label="Zalo">💬</a>
+        <a
+          href={PHONE_LINK}
+          class="social-btn"
+          id="footer-phone"
+          aria-label={$_("lang.switch")}>📞</a
+        >
+        <a
+          href={ZALO_LINK}
+          target="_blank"
+          rel="noopener"
+          class="social-btn"
+          id="footer-zalo"
+          aria-label="Zalo">💬</a
+        >
       </div>
     </div>
 
     <div class="footer-links">
-      <div class="links-title">Điều hướng</div>
+      <div class="links-title">{$_("footer.nav_title")}</div>
       <nav>
         {#each footerLinks as link}
           <a href={link.href} class="footer-link">{link.label}</a>
@@ -36,23 +51,33 @@
     </div>
 
     <div class="footer-contact">
-      <div class="links-title">Liên hệ nhanh</div>
+      <div class="links-title">{$_("footer.contact_title")}</div>
       <div class="footer-info">
         <div class="info-row">
           <span>📞</span>
-          <a href={PHONE_LINK}>0901 234 567</a>
+          <a href={PHONE_LINK}>0888 843 163 (KTV Khang)</a>
+        </div>
+        <div class="info-row">
+          <span>📞</span>
+          <a href={PHONE_LINK}>0835 270 713 (KTV Quỳnh)</a>
         </div>
         <div class="info-row">
           <span>💬</span>
-          <a href={ZALO_LINK} target="_blank" rel="noopener">Nhắn Zalo</a>
+          <a href={ZALO_LINK} target="_blank" rel="noopener"
+            >{$_("footer.zalo")}</a
+          >
         </div>
         <div class="info-row">
           <span>📍</span>
-          <span>123 Đường Nguyễn Văn Linh, Q7, TP.HCM</span>
+          <span>C58 đường số 4 phường Cao Lãnh, Đồng Tháp</span>
         </div>
         <div class="info-row">
           <span>🕐</span>
-          <span>T2–T7: 8:00–20:00 | CN: 9:00–17:00</span>
+          <span
+            >{$locale === "en"
+              ? "Mon–Fri: 17:00–20:00 | Sat: 14:00–20:00 | Sun: Closed"
+              : "T2–T6: 17:00–20:00 | T7: 14:00–20:00 | CN: Nghỉ"}</span
+          >
         </div>
       </div>
     </div>
@@ -60,8 +85,8 @@
 
   <div class="footer-bottom">
     <div class="container footer-bottom-inner">
-      <span>© 2025 Rehab Room. Bảo lưu mọi quyền.</span>
-      <span class="made-with">Làm bằng ❤️ để giúp bạn bớt đau</span>
+      <span>{$_("footer.copyright")}</span>
+      <span class="made-with">{$_("footer.made_with")}</span>
     </div>
   </div>
 </footer>
@@ -82,19 +107,15 @@
 
   /* Brand */
   .footer-logo {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
+    display: block;
+    margin-bottom: 1.5rem;
     text-decoration: none;
-    margin-bottom: 1rem;
   }
-  .logo-icon { font-size: 1.3rem; filter: drop-shadow(0 0 6px rgba(20,184,166,0.7)); }
-  .logo-text { font-size: 1.2rem; font-weight: 800; color: var(--text-main); }
-  .logo-accent {
-    background: linear-gradient(135deg, #14b8a6, #22d3ee);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+  .footer-brand-logo {
+    height: 54px;
+    width: auto;
+    object-fit: contain;
+    filter: brightness(1.1);
   }
 
   .footer-tagline {
@@ -104,18 +125,25 @@
     margin-bottom: 1.5rem;
   }
 
-  .footer-socials { display: flex; gap: 0.6rem; }
+  .footer-socials {
+    display: flex;
+    gap: 0.6rem;
+  }
   .social-icon {
-    width: 40px; height: 40px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     background: transparent;
     border: 1px solid var(--border-color);
     color: var(--text-muted);
     transition: all 0.3s ease;
   }
   .social-btn {
-    width: 40px; height: 40px;
+    width: 40px;
+    height: 40px;
     background: transparent;
     border: 1px solid var(--border-color);
     border-radius: 10px;
@@ -127,8 +155,8 @@
     transition: all 0.2s;
   }
   .social-btn:hover {
-    background: rgba(20,184,166,0.15);
-    border-color: rgba(20,184,166,0.3);
+    background: rgba(245, 213, 103, 0.15);
+    border-color: rgba(245, 213, 103, 0.3);
     transform: translateY(-2px);
   }
 
@@ -138,10 +166,14 @@
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--teal-400);
+    color: var(--gold-600);
     margin-bottom: 1rem;
   }
-  nav { display: flex; flex-direction: column; gap: 0.5rem; }
+  nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
   .footer-link {
     font-size: 0.9rem;
     color: var(--text-muted);
@@ -149,10 +181,16 @@
     transition: color 0.2s;
     padding: 0.15rem 0;
   }
-  .footer-link:hover { color: var(--text-main); }
+  .footer-link:hover {
+    color: var(--text-main);
+  }
 
   /* Contact */
-  .footer-info { display: flex; flex-direction: column; gap: 0.75rem; }
+  .footer-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
   .info-row {
     display: flex;
     align-items: flex-start;
@@ -162,13 +200,17 @@
     line-height: 1.5;
   }
   .info-row a {
-    color: var(--teal-400);
+    color: var(--gold-600);
     text-decoration: none;
     font-weight: 600;
     transition: color 0.2s;
   }
-  .info-row a:hover { color: var(--teal-300); }
-  .info-row span:first-child { flex-shrink: 0; }
+  .info-row a:hover {
+    color: var(--gold-500);
+  }
+  .info-row span:first-child {
+    flex-shrink: 0;
+  }
 
   /* Bottom bar */
   .footer-bottom {
@@ -182,7 +224,8 @@
     flex-wrap: wrap;
   }
   .footer-meta {
-    display: flex; gap: 1.5rem;
+    display: flex;
+    gap: 1.5rem;
     font-size: 0.85rem;
     color: var(--text-muted);
     opacity: 0.7;
@@ -197,15 +240,29 @@
     color: var(--text-muted);
     opacity: 0.7;
   }
-  .made-with { color: var(--text-muted); }
+  .made-with {
+    color: var(--text-muted);
+  }
 
   @media (max-width: 900px) {
-    .footer-inner { grid-template-columns: 1fr 1fr; }
-    .footer-brand { grid-column: span 2; }
+    .footer-inner {
+      grid-template-columns: 1fr 1fr;
+    }
+    .footer-brand {
+      grid-column: span 2;
+    }
   }
   @media (max-width: 580px) {
-    .footer-inner { grid-template-columns: 1fr; }
-    .footer-brand { grid-column: span 1; }
-    .footer-bottom-inner { flex-direction: column; gap: 0.5rem; text-align: center; }
+    .footer-inner {
+      grid-template-columns: 1fr;
+    }
+    .footer-brand {
+      grid-column: span 1;
+    }
+    .footer-bottom-inner {
+      flex-direction: column;
+      gap: 0.5rem;
+      text-align: center;
+    }
   }
 </style>

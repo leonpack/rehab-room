@@ -4,16 +4,19 @@
     "services": "Services",
     "combos": "Combo Offers",
     "testimonials": "Feedback",
+    "gallery": "Gallery",
     "contact": "Contact",
     "book_now": "Book Now"
   },
   "theme": {
     "light": "Light Mode",
-    "dark": "Dark Mode"
+    "dark": "Dark Mode",
+    "toggle": "Toggle theme"
   },
   "lang": {
     "en": "English",
-    "vi": "Vietnamese"
+    "vi": "Vietnamese",
+    "switch": "Switch language"
   },
   "hero": {
     "badge": "Accepting appointments today",
@@ -24,15 +27,150 @@
     "sub": "Direct manual technique. Clear results from the first session.",
     "book_now": "Book Now",
     "zalo": "Message Zalo",
-    "stat_1_val": "Immediate",
-    "stat_1_desc": "From the first session",
-    "stat_2_val": "100% Manual",
-    "stat_2_desc": "In-depth technique",
     "scroll": "Scroll down",
+    "stat_1_val": "Expert",
+    "stat_1_desc": "Certified Specialist",
+    "stat_2_val": "100%",
+    "stat_2_desc": "Manual Technique",
     "stats": [
-      { "value": "500+", "label": "Happy Clients" },
-      { "value": "3+", "label": "Years Experience" },
-      { "value": "98%", "label": "Positive Feedback" }
+      { "value": "Effective", "label": "From session 1" },
+      { "value": "100%", "label": "Manual" },
+      { "value": "Dedicated", "label": "Deep recovery" }
     ]
+  },
+  "about": {
+    "label": "About Us",
+    "title_1": "Focus on",
+    "title_accent": "one thing",
+    "title_2": "and do it well",
+    "intro": "I am a specialist in muscle – bone – joint recovery. My daily job is <strong>stretching and treating muscle spasms</strong> using in-depth manual techniques.",
+    "desc": "No need for long explanations. When a client comes in, I ask where it hurts and work right there. Simple, real, and effective.",
+    "cta": "View Services",
+    "badge_title": "Professional",
+    "badge_sub": "Properly trained",
+    "strengths": [
+      { "title": "Directly by hand", "desc": "No machinery. In-depth manual techniques, accurately sensing every muscle point that needs care." },
+      { "title": "Effective from session 1", "desc": "Most clients feel a distinct difference right after the first treatment." },
+      { "title": "Right to the point", "desc": "Focus on treating the exact muscle spasm points. No generic massage, no time wasted." }
+    ]
+  },
+  "services": {
+    "label": "Services",
+    "title_1": "Choose the right package,",
+    "title_accent": "get pain-free faster",
+    "sub": "No long descriptions needed. Pick your pain area, book an appointment, and I'll handle the rest.",
+    "popular": "Most Popular",
+    "book": "Book Now",
+    "items": {
+      "neck": {
+        "name": "Neck Stretching",
+        "duration": "45 mins",
+        "desc": "Treats muscle spasms in the neck area, reducing fatigue and numbness. Suitable for people who use computers a lot.",
+        "tags": ["Neck pain", "Stiff shoulders", "Tension headache"]
+      },
+      "upper": {
+        "name": "Upper Body Stretching",
+        "duration": "60 mins",
+        "desc": "Neck, shoulders, and upper back. Solves all issues in the upper body, suitable for office workers.",
+        "tags": ["Neck & Shoulders", "Upper Back", "Stress Relief"]
+      },
+      "lower": {
+        "name": "Lower Body Stretching",
+        "duration": "60 mins",
+        "desc": "Hips, lower back, and thighs. Focuses on muscle recovery for gym-goers, runners, and people who stand a lot.",
+        "tags": ["Lower Back", "Hips", "Post-workout"]
+      },
+      "fullbody": {
+        "name": "Full Body",
+        "duration": "90 mins",
+        "desc": "Full body from neck to feet. Complete recovery after heavy training or long-term stress.",
+        "tags": ["Full Body", "Deep Recovery", "VIP"]
+      }
+    }
+  },
+  "combos": {
+    "label": "Combo Offers",
+    "title_1": "More sessions –",
+    "title_accent": "more savings",
+    "sub": "Perfect for clients needing long-term recovery. The more you buy, the more you save.",
+    "popular": "Most Chosen",
+    "book": "Buy this combo",
+    "sessions": "sessions",
+    "save": "Save",
+    "tiers": {
+      "dong": "Bronze",
+      "bac": "Silver",
+      "vang": "Gold",
+      "kimcuong": "Diamond"
+    },
+    "perks": {
+      "dong": ["5 optional stretching sessions", "Priority booking", "Technical training advice"],
+      "bac": ["10 optional stretching sessions", "Priority booking", "Technical training advice", "Automatic Zalo notifications"],
+      "vang": ["20 optional stretching sessions", "#1 booking priority", "Technical training advice", "Automatic notifications", "Home exercise support"],
+      "kimcuong": ["30 optional stretching sessions", "Unlimited VIP booking", "Progress tracking", "Automatic notifications", "Home exercises", "Direct call support anytime"]
+    }
+  },
+  "testimonials": {
+    "label": "Client Reviews",
+    "title_1": "They",
+    "title_accent": "trusted",
+    "title_2": "us",
+    "sub": "Real feedback from those who have experienced our services at Rehab Room."
+  },
+  "gallery": {
+    "label": "Real Photos",
+    "title_1": "No need for beauty,",
+    "title_accent": "need reality",
+    "sub": "This is what really happens at Rehab Room. No staging, no filters."
+  },
+  "contact": {
+    "label": "Contact Us",
+    "title_1": "Easy booking,",
+    "title_accent": "not complicated",
+    "sub": "Message Zalo or call. I'll confirm in minutes.",
+    "items": {
+      "khang": "KTV Khang",
+      "quynh": "KTV Quỳnh",
+      "zalo": "Zalo",
+      "zalo_desc": "Message for fastest booking",
+      "address": "Address",
+      "hours": "Working Hours"
+    },
+    "btns": {
+      "call": "Call now",
+      "zalo": "Open Zalo",
+      "map": "View Map",
+      "details": "View Details"
+    },
+    "map_title": "Find your way to Rehab Room",
+    "map_btn": "Open Google Maps ↗"
+  },
+  "booking": {
+    "title": "Book an Appointment",
+    "name": "Full Name *",
+    "phone": "Phone Number *",
+    "date": "Date",
+    "time": "Time",
+    "service": "Service of interest",
+    "notes": "Additional notes",
+    "submit": "Confirm Booking",
+    "loading": "Sending...",
+    "success": "Booking successful! We will contact you as soon as possible.",
+    "error": "An error occurred.",
+    "error_conn": "Could not connect to the server.",
+    "placeholders": {
+      "name": "Enter your name",
+      "phone": "Enter your phone number",
+      "notes": "Where are you hurting or feeling stiff?",
+      "service": "Select a service"
+    }
+  },
+  "footer": {
+    "tagline": "Stretching – Recovery – Pain Relief\nneck, shoulders, back, post-workout.",
+    "nav_title": "Navigation",
+    "contact_title": "Quick Contact",
+    "zalo": "Message Zalo",
+    "copyright": "© 2026 Rehab Room. All rights reserved.",
+    "made_with": "Made with ❤️ to help you hurt less"
   }
 }

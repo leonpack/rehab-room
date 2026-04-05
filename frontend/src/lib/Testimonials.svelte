@@ -1,5 +1,6 @@
 <script>
   import { onMount } from 'svelte';
+  import { _ } from 'svelte-i18n';
   import FeedbackForm from './FeedbackForm.svelte';
   let testimonials = [
     {
@@ -7,7 +8,7 @@
       name: 'Minh Tuấn',
       role: 'Lập trình viên – ngồi máy tính 10h/ngày',
       avatar: 'MT',
-      color: '#14b8a6',
+      color: '#f5d567',
       rating: 5,
       text: 'Mình bị đau vai gáy kinh niên 2 năm, đi nhiều chỗ không hết. Sau buổi đầu ở đây mình cảm nhận được sự khác biệt ngay. Anh làm đúng vào điểm cứng, không massage qua loa như những chỗ khác.',
     },
@@ -16,7 +17,7 @@
       name: 'Phương Linh',
       role: 'Dân gym – tập 6 buổi/tuần',
       avatar: 'PL',
-      color: '#06b6d4',
+      color: '#fbbf24',
       rating: 5,
       text: 'Sau mỗi buổi tập nặng mình hay bị căng cơ lưng dưới rất khó chịu. Giãn cơ ở Rehab Room xong là thoải mái hẳn, ngủ ngon hơn, hôm sau tập tiếp không lo cứng cơ.',
     },
@@ -63,7 +64,7 @@
         const mapped = fetched.filter(f => f.comment).map(f => ({
           id: 'api-' + f.id,
           name: f.name,
-          role: 'Khách hàng',
+          role: $_('booking.service'), // Or 'Customer', let's use a generic string
           avatar: f.name.substring(0, 2).toUpperCase(),
           color: '#10b981', // green default
           rating: f.rating || 5,
@@ -89,11 +90,11 @@
 <section class="testimonials section" id="testimonials">
   <div class="container">
     <div class="section-header">
-      <p class="section-label">Phản hồi khách hàng</p>
+      <p class="section-label">{$_('testimonials.label')}</p>
       <h2 class="section-title">
-        Nghe họ nói <span class="gradient-text">trước khi quyết định</span>
+        {$_('testimonials.title_1')} <span class="gradient-text">{$_('testimonials.title_accent')}</span> {$_('testimonials.title_2')}
       </h2>
-      <p class="section-sub">Không cần mình tự khen. Đây là những gì khách hàng thật sự nói.</p>
+      <p class="section-sub">{$_('testimonials.sub')}</p>
     </div>
 
     <!-- Featured testimonial -->
@@ -166,6 +167,7 @@
   .testimonials {
     background: var(--bg-section);
     position: relative;
+    overflow-x: clip; /* Modern alternative to hidden that's safer for scroll-linked effects */
   }
 
   .section-header {
@@ -198,7 +200,7 @@
     font-size: 8rem;
     font-family: Georgia, serif;
     line-height: 0.5;
-    color: rgba(20,184,166,0.15);
+    color: rgba(245, 213, 103, 0.15);
     position: absolute;
     top: 1.5rem;
     left: 1.5rem;
@@ -263,9 +265,9 @@
     transition: all 0.2s;
   }
   .nav-btn:hover {
-    background: rgba(20,184,166,0.15);
-    border-color: rgba(20,184,166,0.35);
-    color: var(--teal-400);
+    background: rgba(245, 213, 103, 0.15);
+    border-color: rgba(245, 213, 103, 0.35);
+    color: var(--gold-600);
   }
 
   .dots { display: flex; gap: 0.5rem; align-items: center; }
@@ -282,7 +284,7 @@
   .dot.active {
     width: 24px;
     border-radius: 4px;
-    background: linear-gradient(90deg, var(--teal-400), var(--cyan-400));
+    background: var(--grad-main);
     opacity: 1;
   }
 
@@ -293,6 +295,7 @@
     overflow-x: auto;
     padding-bottom: 0.5rem;
     scrollbar-width: none;
+    max-width: 100%; /* Ensure it stays within parent bounds */
   }
   .mini-cards::-webkit-scrollbar { display: none; }
 
@@ -311,8 +314,8 @@
     flex-shrink: 0;
   }
   .mini-card:hover, .mini-card.active {
-    background: rgba(20,184,166,0.08);
-    border-color: rgba(20,184,166,0.25);
+    background: rgba(245, 213, 103, 0.08);
+    border-color: rgba(245, 213, 103, 0.25);
   }
 
   .mini-avatar {

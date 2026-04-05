@@ -1,8 +1,10 @@
 <script>
-  const strengths = [
-    { icon: '🤲', title: 'Làm trực tiếp bằng tay', desc: 'Không dùng máy móc. Kỹ thuật thủ công chuyên sâu, cảm nhận chính xác từng điểm cơ cần xử lý.' },
-    { icon: '⚡', title: 'Hiệu quả ngay buổi đầu', desc: 'Hầu hết khách hàng cảm nhận sự khác biệt rõ rệt ngay sau buổi điều trị đầu tiên.' },
-    { icon: '🎯', title: 'Đúng vào vấn đề', desc: 'Tập trung xử lý đúng điểm co thắt cơ. Không massage đại trà, không mất thời gian.' },
+  import { _ } from 'svelte-i18n';
+
+  $: strengths = [
+    { icon: '🤲', title: $_('about.strengths.0.title'), desc: $_('about.strengths.0.desc') },
+    { icon: '⚡', title: $_('about.strengths.1.title'), desc: $_('about.strengths.1.desc') },
+    { icon: '🎯', title: $_('about.strengths.2.title'), desc: $_('about.strengths.2.desc') },
   ];
 </script>
 
@@ -21,24 +23,24 @@
           <div class="floating-badge glass-card">
             <div class="fb-icon">🏆</div>
             <div>
-              <div class="fb-title">Chuyên nghiệp</div>
-              <div class="fb-sub">Được đào tạo bài bản</div>
+              <div class="fb-title">{$_('about.badge_title')}</div>
+              <div class="fb-sub">{$_('about.badge_sub')}</div>
             </div>
           </div>
         </div>
       </div>
 
       <div class="about-text-side">
-        <p class="section-label">Về chúng tôi</p>
+        <p class="section-label">{$_('about.label')}</p>
         <h2 class="section-title">
-          Tập trung vào <span class="gradient-text">một thứ</span><br/>
-          và làm thật tốt
+          {$_('about.title_1')} <span class="gradient-text">{$_('about.title_accent')}</span><br/>
+          {$_('about.title_2')}
         </h2>
         <p class="about-intro">
-          Mình là chuyên viên phục hồi cơ – xương – khớp. Công việc hằng ngày là <strong>giãn cơ và xử lý co thắt cơ</strong> bằng kỹ thuật thủ công chuyên sâu.
+          {@html $_('about.intro')}
         </p>
         <p class="about-desc">
-          Không cần giải thích dài. Khách vào, mình hỏi đau đâu, làm đúng chỗ đó. Đơn giản, thật sự, và hiệu quả.
+          {$_('about.desc')}
         </p>
 
         <div class="strengths">
@@ -54,7 +56,7 @@
         </div>
 
         <a href="#services" class="btn-primary" id="about-cta-btn">
-          Xem dịch vụ
+          {$_('about.cta')}
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
             <path d="M5 12h14M12 5l7 7-7 7"/>
           </svg>

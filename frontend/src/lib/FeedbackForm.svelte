@@ -1,5 +1,6 @@
 <script>
   import { createEventDispatcher } from 'svelte';
+  import { _ } from 'svelte-i18n';
   const dispatch = createEventDispatcher();
   let name = '';
   let rating = 5;
@@ -11,7 +12,7 @@
   async function handleSubmit(event) {
     event.preventDefault();
     if (!name) {
-      alert("Vui lòng nhập tên.");
+      alert($_('booking.name')); // Placeholder for validation alert
       return;
     }
 
@@ -26,36 +27,36 @@
       const data = await res.json();
       if (data.success) {
         status = 'success';
-        message = 'Cảm ơn bạn đã gửi đánh giá!';
+        message = $_('booking.success');
         name = ''; comment = ''; rating = 5;
         dispatch('submitSuccess');
       } else {
         status = 'error';
-        message = data.error || 'Có lỗi xảy ra.';
+        message = data.error || $_('booking.error');
       }
     } catch (e) {
       status = 'error';
-      message = 'Không thể kết nối đến máy chủ.';
+      message = $_('booking.error_conn');
     }
   }
 </script>
 
 <div class="feedback-form-card glass-card">
-  <h3 class="form-title">Để lại đánh giá</h3>
-  <p class="form-sub">Chúng tôi luôn lắng nghe để cải thiện chất lượng dịch vụ.</p>
+  <h3 class="form-title">{$_('testimonials.label')}</h3>
+  <p class="form-sub">{$_('testimonials.sub')}</p>
   
   {#if status === 'success'}
     <div class="alert success">
       ✅ {message}
     </div>
-    <button on:click={() => status = 'idle'} class="btn-secondary mt-2">Gửi thêm đánh giá</button>
+    <button on:click={() => status = 'idle'} class="btn-secondary mt-2">{$_('navbar.book_now')}</button>
   {/if}
 
   {#if status !== 'success'}
     <form on:submit={handleSubmit} class="feedback-form">
       <div class="input-group">
-        <label for="fb-name">Tên của bạn *</label>
-        <input type="text" id="fb-name" bind:value={name} placeholder="Nhập tên" required />
+        <label for="fb-name">{$_('booking.name')}</label>
+        <input type="text" id="fb-name" bind:value={name} placeholder={$_('booking.placeholders.name')} required />
       </div>
 
       <div class="input-group">
@@ -75,8 +76,8 @@
       </div>
 
       <div class="input-group">
-        <label for="fb-comment">Chia sẻ trải nghiệm (Tùy chọn)</label>
-        <textarea id="fb-comment" bind:value={comment} placeholder="Cảm nhận của bạn về dịch vụ..." rows="4"></textarea>
+        <label for="fb-comment">{$_('booking.notes')}</label>
+        <textarea id="fb-comment" bind:value={comment} placeholder={$_('booking.placeholders.notes')} rows="4"></textarea>
       </div>
 
       {#if status === 'error'}
@@ -84,7 +85,7 @@
       {/if}
 
       <button type="submit" class="btn-primary form-submit" disabled={status === 'loading'}>
-        {status === 'loading' ? 'Đang gửi...' : 'Gửi Đánh Giá'}
+        {status === 'loading' ? $_('booking.loading') : $_('booking.submit')}
       </button>
     </form>
   {/if}

@@ -1,6 +1,7 @@
 <script>
   import { onMount } from 'svelte';
   import { _, locale } from 'svelte-i18n';
+  import logo from '../assets/logo.png';
 
   let scrolled = false;
   let menuOpen = false;
@@ -41,9 +42,8 @@
 
 <nav class="navbar" class:scrolled>
   <div class="nav-inner container">
-    <a href="#hero" class="logo" on:click={closeMenu}>
-      <span class="logo-icon">⚡</span>
-      <span class="logo-text">Rehab <span class="logo-accent">Room</span></span>
+    <a href="#hero" class="nav-brand" on:click={closeMenu}>
+      <img src={logo} alt="Rehab Room Logo" class="brand-logo" />
     </a>
 
     <div class="nav-links" class:open={menuOpen}>
@@ -99,34 +99,30 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 2rem;
+    gap: 1rem;
+    padding: 0 1rem;
   }
 
-  .logo {
+  .nav-brand {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.6rem;
     text-decoration: none;
-    flex-shrink: 0;
+    z-index: 1001;
+    transition: var(--transition);
+  }
+  .brand-logo {
+    height: 48px;
+    width: auto;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+  }
+  .nav-brand:hover .brand-logo {
+    transform: scale(1.05);
   }
 
-  .logo-icon {
-    font-size: 1.4rem;
-    filter: drop-shadow(0 0 8px rgba(20,184,166,0.8));
-  }
-
-  .logo-text {
-    font-size: 1.3rem;
-    font-weight: 800;
-    color: var(--text-main);
-    letter-spacing: -0.02em;
-  }
-
-  .logo-accent {
-    background: linear-gradient(135deg, #14b8a6, #22d3ee);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+  @media (max-width: 600px) {
+    .brand-logo { height: 40px; }
   }
 
   .nav-links {
@@ -188,13 +184,13 @@
     backdrop-filter: blur(4px);
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: 992px) {
     .hamburger { display: flex; }
 
     .nav-links {
       position: fixed;
       top: 0;
-      right: -100%;
+      right: 0;
       height: 100vh;
       width: min(320px, 100vw);
       background: var(--bg-main);
@@ -205,9 +201,19 @@
       gap: 0.25rem;
       z-index: 100;
       border-left: 1px solid var(--border-color);
-      transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      transform: translateX(100%);
+      visibility: hidden;
+      pointer-events: none;
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.3s;
+      /* Prevent hidden menu from affecting document width in some browsers */
+      display: none; 
     }
-    .nav-links.open { right: 0; }
+    .nav-links.open {
+      display: flex;
+      transform: translateX(0);
+      visibility: visible;
+      pointer-events: auto;
+    }
     .nav-link {
       font-size: 1.1rem;
       padding: 0.8rem 1rem;

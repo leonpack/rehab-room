@@ -4,16 +4,19 @@
     "services": "Dịch vụ",
     "combos": "Combo ưu đãi",
     "testimonials": "Phản hồi",
+    "gallery": "Hình ảnh",
     "contact": "Liên hệ",
     "book_now": "Đặt lịch ngay"
   },
   "theme": {
     "light": "Chế độ Sáng",
-    "dark": "Chế độ Tối"
+    "dark": "Chế độ Tối",
+    "toggle": "Chuyển chế độ"
   },
   "lang": {
     "en": "Tiếng Anh",
-    "vi": "Tiếng Việt"
+    "vi": "Tiếng Việt",
+    "switch": "Chuyển ngôn ngữ"
   },
   "hero": {
     "badge": "Đang nhận lịch hôm nay",
@@ -24,15 +27,150 @@
     "sub": "Kỹ thuật trực tiếp bằng tay. Hiệu quả rõ ngay buổi đầu tiên.",
     "book_now": "Đặt lịch ngay",
     "zalo": "Nhắn Zalo",
-    "stat_1_val": "Hiệu quả ngay",
-    "stat_1_desc": "Từ buổi đầu tiên",
-    "stat_2_val": "Thủ công 100%",
-    "stat_2_desc": "Kỹ thuật chuyên sâu",
     "scroll": "Cuộn xuống",
+    "stat_1_val": "Chuyên gia",
+    "stat_1_desc": "Chuyên viên phục hồi",
+    "stat_2_val": "100%",
+    "stat_2_desc": "Kỹ thuật thủ công",
     "stats": [
-      { "value": "500+", "label": "Khách hàng hài lòng" },
-      { "value": "3+", "label": "Năm kinh nghiệm" },
-      { "value": "98%", "label": "Phản hồi tích cực" }
+      { "value": "Hiệu quả", "label": "Ngay buổi đầu" },
+      { "value": "100%", "label": "Thủ công" },
+      { "value": "Tận tâm", "label": "Phục hồi sâu" }
     ]
+  },
+  "about": {
+    "label": "Về chúng tôi",
+    "title_1": "Tập trung vào",
+    "title_accent": "một thứ",
+    "title_2": "và làm thật tốt",
+    "intro": "Mình là chuyên viên phục hồi cơ – xương – khớp. Công việc hằng ngày là <strong>giãn cơ và xử lý co thắt cơ</strong> bằng kỹ thuật thủ công chuyên sâu.",
+    "desc": "Không cần giải thích dài. Khách vào, mình hỏi đau đâu, làm đúng chỗ đó. Đơn giản, thật sự, và hiệu quả.",
+    "cta": "Xem dịch vụ",
+    "badge_title": "Chuyên nghiệp",
+    "badge_sub": "Được đào tạo bài bản",
+    "strengths": [
+      { "title": "Làm trực tiếp bằng tay", "desc": "Không dùng máy móc. Kỹ thuật thủ công chuyên sâu, cảm nhận chính xác từng điểm cơ cần xử lý." },
+      { "title": "Hiệu quả ngay buổi đầu", "desc": "Hầu hết khách hàng cảm nhận sự khác biệt rõ rệt ngay sau buổi điều trị đầu tiên." },
+      { "title": "Đúng vào vấn đề", "desc": "Tập trung xử lý đúng điểm co thắt cơ. Không massage đại trà, không mất thời gian." }
+    ]
+  },
+  "services": {
+    "label": "Dịch vụ",
+    "title_1": "Chọn đúng gói,",
+    "title_accent": "hết đau nhanh hơn",
+    "sub": "Không cần mô tả dài dòng. Chọn vùng đau, đặt lịch, mình lo phần còn lại.",
+    "popular": "Phổ biến nhất",
+    "book": "Đặt lịch",
+    "items": {
+      "neck": {
+        "name": "Giãn cơ cổ",
+        "duration": "45 phút",
+        "desc": "Xử lý co thắt cơ vùng cổ, giảm đau mỏi và tê bì. Phù hợp người ngồi máy tính nhiều.",
+        "tags": ["Đau cổ", "Cứng vai", "Đau đầu căng"]
+      },
+      "upper": {
+        "name": "Giãn cơ thân trên",
+        "duration": "60 phút",
+        "desc": "Vai gáy – lưng trên – cổ. Giải quyết toàn bộ vùng trên cơ thể, phù hợp dân văn phòng.",
+        "tags": ["Vai gáy", "Lưng trên", "Căng thẳng"]
+      },
+      "lower": {
+        "name": "Giãn cơ thân dưới",
+        "duration": "60 phút",
+        "desc": "Hông – lưng dưới – đùi. Tập trung xử lý cơ cho người tập gym, chạy bộ, đứng nhiều.",
+        "tags": ["Lưng dưới", "Hông", "Sau tập luyện"]
+      },
+      "fullbody": {
+        "name": "Full Body",
+        "duration": "90 phút",
+        "desc": "Toàn thân từ cổ đến chân. Phục hồi hoàn toàn sau tập nặng hoặc căng thẳng dài ngày.",
+        "tags": ["Toàn thân", "Phục hồi sâu", "VIP"]
+      }
+    }
+  },
+  "combos": {
+    "label": "Combo ưu đãi",
+    "title_1": "Làm nhiều –",
+    "title_accent": "tiết kiệm hơn",
+    "sub": "Phù hợp khách cần phục hồi dài hạn. Càng mua nhiều, càng tiết kiệm nhiều.",
+    "popular": "Được chọn nhiều nhất",
+    "book": "Mua combo này",
+    "sessions": "buổi",
+    "save": "Tiết kiệm",
+    "tiers": {
+      "dong": "Đồng",
+      "bac": "Bạc",
+      "vang": "Vàng",
+      "kimcuong": "Kim Cương"
+    },
+    "perks": {
+      "dong": ["5 buổi giãn cơ tùy chọn", "Ưu tiên đặt lịch", "Tư vấn kỹ thuật tập"],
+      "bac": ["10 buổi giãn cơ tùy chọn", "Ưu tiên đặt lịch", "Tư vấn kỹ thuật tập", "Nhắc lịch tự động qua Zalo"],
+      "vang": ["20 buổi giãn cơ tùy chọn", "Ưu tiên #1 đặt lịch", "Tư vấn kỹ thuật tập", "Nhắc lịch tự động", "Bài tập hỗ trợ tại nhà"],
+      "kimcuong": ["30 buổi giãn cơ tùy chọn", "Đặt lịch VIP không giới hạn", "Tư vấn & theo dõi tiến trình", "Nhắc lịch tự động", "Bài tập tại nhà", "Gọi tư vấn trực tiếp bất cứ lúc nào"]
+    }
+  },
+  "testimonials": {
+    "label": "Nhận xét khách hàng",
+    "title_1": "Họ đã",
+    "title_accent": "tin tưởng",
+    "title_2": "chúng mình",
+    "sub": "Phản hồi thực tế từ những người đã trải nghiệm dịch vụ tại Rehab Room."
+  },
+  "gallery": {
+    "label": "Hình ảnh thực tế",
+    "title_1": "Không cần đẹp,",
+    "title_accent": "cần thật",
+    "sub": "Đây là những gì thật sự diễn ra tại Rehab Room. Không phô diễn, không filter."
+  },
+  "contact": {
+    "label": "Liên hệ",
+    "title_1": "Đặt lịch dễ dàng,",
+    "title_accent": "không cần phức tạp",
+    "sub": "Nhắn Zalo hoặc gọi điện. Mình xác nhận lịch trong vài phút.",
+    "items": {
+      "khang": "KTV Khang",
+      "quynh": "KTV Quỳnh",
+      "zalo": "Zalo",
+      "zalo_desc": "Nhắn tin để đặt lịch nhanh nhất",
+      "address": "Địa chỉ",
+      "hours": "Giờ làm việc"
+    },
+    "btns": {
+      "call": "Gọi ngay",
+      "zalo": "Mở Zalo",
+      "map": "Xem bản đồ",
+      "details": "Xem chi tiết"
+    },
+    "map_title": "Tìm đường tới Rehab Room",
+    "map_btn": "Mở Google Maps ↗"
+  },
+  "booking": {
+    "title": "Đặt Lịch Hẹn",
+    "name": "Họ và Tên *",
+    "phone": "Số điện thoại *",
+    "date": "Ngày",
+    "time": "Giờ",
+    "service": "Dịch vụ quan tâm",
+    "notes": "Ghi chú thêm",
+    "submit": "Xác nhận đặt lịch",
+    "loading": "Đang gửi...",
+    "success": "Đặt lịch thành công! Chúng tôi sẽ liên hệ sớm nhất.",
+    "error": "Có lỗi xảy ra.",
+    "error_conn": "Không thể kết nối đến máy chủ.",
+    "placeholders": {
+      "name": "Nhập tên của bạn",
+      "phone": "Nhập số điện thoại",
+      "notes": "Bạn đang bị đau hay mỏi ở đâu?",
+      "service": "Chọn dịch vụ"
+    }
+  },
+  "footer": {
+    "tagline": "Giãn cơ – phục hồi – giảm đau\ncổ vai gáy, lưng, cơ sau tập.",
+    "nav_title": "Điều hướng",
+    "contact_title": "Liên hệ nhanh",
+    "zalo": "Nhắn Zalo",
+    "copyright": "© 2026 Rehab Room. Bảo lưu mọi quyền.",
+    "made_with": "Làm bằng ❤️ để giúp bạn bớt đau"
   }
 }

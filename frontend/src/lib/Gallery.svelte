@@ -1,4 +1,5 @@
 <script>
+  import { _ } from 'svelte-i18n';
   const images = [
     {
       id: 1,
@@ -45,11 +46,11 @@
 <section class="gallery section" id="gallery">
   <div class="container">
     <div class="section-header">
-      <p class="section-label">Hình ảnh thực tế</p>
+      <p class="section-label">{$_('gallery.label')}</p>
       <h2 class="section-title">
-        Không cần đẹp,<br/><span class="gradient-text">cần thật</span>
+        {$_('gallery.title_1')}<br/><span class="gradient-text">{$_('gallery.title_accent')}</span>
       </h2>
-      <p class="section-sub">Đây là những gì thật sự diễn ra tại Rehab Room. Không phô diễn, không filter.</p>
+      <p class="section-sub">{$_('gallery.sub')}</p>
     </div>
 
     <div class="gallery-grid">
@@ -172,8 +173,8 @@
   .gallery-label {
     font-size: 0.9rem;
     font-weight: 700;
-    color: #fff;
-    background: rgba(20,184,166,0.85);
+    color: var(--dark-950);
+    background: rgba(245, 213, 103, 0.9);
     padding: 0.3rem 0.8rem;
     border-radius: 6px;
   }
@@ -253,7 +254,7 @@
   .lightbox-label {
     margin-top: 1rem;
     font-size: 0.9rem;
-    color: var(--teal-300);
+    color: var(--gold-400);
     font-weight: 600;
   }
 
