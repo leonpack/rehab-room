@@ -1,0 +1,38 @@
+{
+  "navbar": {
+    "about": "Về chúng tôi",
+    "services": "Dịch vụ",
+    "combos": "Combo ưu đãi",
+    "testimonials": "Phản hồi",
+    "contact": "Liên hệ",
+    "book_now": "Đặt lịch ngay"
+  },
+  "theme": {
+    "light": "Chế độ Sáng",
+    "dark": "Chế độ Tối"
+  },
+  "lang": {
+    "en": "Tiếng Anh",
+    "vi": "Tiếng Việt"
+  },
+  "hero": {
+    "badge": "Đang nhận lịch hôm nay",
+    "title_1": "Rehab",
+    "title_2": "Room",
+    "tagline": "Giãn cơ – phục hồi – giảm đau",
+    "tagline_bold": "cổ vai gáy, lưng, cơ sau tập",
+    "sub": "Kỹ thuật trực tiếp bằng tay. Hiệu quả rõ ngay buổi đầu tiên.",
+    "book_now": "Đặt lịch ngay",
+    "zalo": "Nhắn Zalo",
+    "stat_1_val": "Hiệu quả ngay",
+    "stat_1_desc": "Từ buổi đầu tiên",
+    "stat_2_val": "Thủ công 100%",
+    "stat_2_desc": "Kỹ thuật chuyên sâu",
+    "scroll": "Cuộn xuống",
+    "stats": [
+      { "value": "500+", "label": "Khách hàng hài lòng" },
+      { "value": "3+", "label": "Năm kinh nghiệm" },
+      { "value": "98%", "label": "Phản hồi tích cực" }
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "navbar": {
+    "about": "About Us",
+    "services": "Services",
+    "combos": "Combo Offers",
+    "testimonials": "Feedback",
+    "contact": "Contact",
+    "book_now": "Book Now"
+  },
+  "theme": {
+    "light": "Light Mode",
+    "dark": "Dark Mode"
+  },
+  "lang": {
+    "en": "English",
+    "vi": "Vietnamese"
+  },
+  "hero": {
+    "badge": "Accepting appointments today",
+    "title_1": "Rehab",
+    "title_2": "Room",
+    "tagline": "Stretching – Recovery – Pain Relief",
+    "tagline_bold": "neck, shoulders, back, post-workout muscles",
+    "sub": "Direct manual technique. Clear results from the first session.",
+    "book_now": "Book Now",
+    "zalo": "Message Zalo",
+    "stat_1_val": "Immediate",
+    "stat_1_desc": "From the first session",
+    "stat_2_val": "100% Manual",
+    "stat_2_desc": "In-depth technique",
+    "scroll": "Scroll down",
+    "stats": [
+      { "value": "500+", "label": "Happy Clients" },
+      { "value": "3+", "label": "Years Experience" },
+      { "value": "98%", "label": "Positive Feedback" }
+    ]
+  }
+}
